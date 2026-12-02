@@ -1,47 +1,16 @@
 {
-  "name": "tree-sitter-asm",
+  "name": "tree-sitter-kickass",
   "version": "0.1.0",
-  "description": "assembly grammar for tree-sitter",
-  "main": "bindings/node",
-  "types": "bindings/node",
-  "scripts": {
-    "build": "tree-sitter generate && node-gyp build",
-    "test": "tree-sitter test",
-    "install": "node-gyp-build",
-    "prebuildify": "prebuildify --napi --strip"
-  },
+  "description": "KickAssembler (6502/6510, Commodore 64) grammar for tree-sitter, with Helix highlight queries",
   "repository": {
     "type": "git",
-    "url": "https://github.com/RubixDev/tree-sitter-asm"
+    "url": "https://github.com/froogle/tree-sitter-kickass"
   },
-  "keywords": [
-    "parser",
-    "lexer"
-  ],
-  "files": [
-    "grammar.js",
-    "binding.gyp",
-    "prebuilds/**",
-    "bindings/node/*",
-    "queries/*",
-    "src/**"
-  ],
-  "author": "RubixDev",
-  "license": "MIT",
-  "dependencies": {
-    "node-addon-api": "^7.1.0",
-    "node-gyp-build": "^4.8.0"
+  "keywords": ["tree-sitter", "kickassembler", "6502", "6510", "c64", "commodore-64", "helix"],
+  "files": ["grammar.js", "queries/*", "src/**"],
+  "scripts": {
+    "test": "tree-sitter test"
   },
-  "peerDependencies": {
-    "tree-sitter": "^0.22.6"
-  },
-  "peerDependenciesMeta": {
-    "tree_sitter": {
-      "optional": true
-    }
-  },
-  "devDependencies": {
-    "prebuildify": "^6.0.1",
-    "tree-sitter-cli": "^0.22.6"
-  }
+  "author": "RubixDev (upstream tree-sitter-asm), froogle (KickAssembler fork)",
+  "license": "MIT"
 }

@@ -1,0 +1,179 @@
+==================
+KickAssembler syntax probe
+==================
+
+#importonce
+#import "map.asm"
+#importif !DEBUG "debug.asm"
+*=$0801 "BASIC stub"
+main: {
+        lda #<SCREEN
+        ldx #ENTITY_PLAYER
+        lda #%0101
+        cmp #'A'
+        lda #imported
+        lda (ZP_TIL),y
+        sta (ZP,x)
+        sta SCREEN + 0*250,x
+        lda.abs $0040,x
+        rts
+}
+!loop:  inc $d020
+        bne !loop-
+        jmp !+
+!:      nop
+.var a = List(); .eval a.add(1)
+.for (var i=0;i<a.size();i++) { .byte a.get(i) }
+.if (x > 1) { nop } else { brk }
+.macro Clear(addr) { sta addr }
+Clear($0400)
+.segmentdef Code [start=$1000]
+.struct P { x, y }
+.import binary "f.bin", 0, $400
+.pc = $c000 "data"
+
+---
+
+(program
+  (preproc
+    (preproc_directive))
+  (preproc
+    (preproc_directive)
+    (string))
+  (preproc
+    (preproc_directive)
+    (unary
+      (identifier))
+    (string))
+  (pc_assignment
+    (number)
+    (string))
+  (label)
+  (block
+    (instruction
+      (mnemonic)
+      (immediate
+        (unary
+          (identifier))))
+    (instruction
+      (mnemonic)
+      (immediate
+        (identifier)))
+    (instruction
+      (mnemonic)
+      (immediate
+        (number)))
+    (instruction
+      (mnemonic)
+      (immediate
+        (char)))
+    (instruction
+      (mnemonic)
+      (immediate
+        (identifier)))
+    (instruction
+      (mnemonic)
+      (parenthesized
+        (identifier))
+      (register))
+    (instruction
+      (mnemonic)
+      (indirect_x
+        (identifier)
+        (register)))
+    (instruction
+      (mnemonic)
+      (binary
+        (identifier)
+        (binary
+          (number)
+          (number)))
+      (register))
+    (instruction
+      (mnemonic)
+      (number)
+      (register))
+    (instruction
+      (mnemonic)))
+  (label)
+  (instruction
+    (mnemonic)
+    (number))
+  (instruction
+    (mnemonic)
+    (multilabel_ref))
+  (instruction
+    (mnemonic)
+    (multilabel_ref))
+  (label)
+  (instruction
+    (mnemonic))
+  (declaration
+    (identifier)
+    (call
+      (identifier)))
+  (eval
+    (call
+      (member
+        (identifier)
+        (property))
+      (number)))
+  (for
+    (assignment
+      (identifier)
+      (number))
+    (binary
+      (identifier)
+      (call
+        (member
+          (identifier)
+          (property))))
+    (postfix
+      (identifier))
+    (block
+      (directive
+        (directive_name)
+        (call
+          (member
+            (identifier)
+            (property))
+          (identifier)))))
+  (if
+    (binary
+      (identifier)
+      (number))
+    (block
+      (instruction
+        (mnemonic)))
+    (block
+      (instruction
+        (mnemonic))))
+  (definition
+    (identifier)
+    (identifier)
+    (block
+      (instruction
+        (mnemonic)
+        (identifier))))
+  (macro_call
+    (identifier)
+    (number))
+  (directive
+    (directive_name)
+    (identifier)
+    (option_list
+      (assignment
+        (identifier)
+        (number))))
+  (struct
+    (identifier)
+    (identifier)
+    (identifier))
+  (import
+    (identifier)
+    (string)
+    (number)
+    (number))
+  (pc_assignment
+    (number)
+    (string)))

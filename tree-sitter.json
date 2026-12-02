@@ -1,38 +1,19 @@
 {
   "grammars": [
     {
-      "name": "asm",
-      "camelcase": "Asm",
-      "scope": "source.asm",
+      "name": "kickass",
+      "camelcase": "KickAss",
+      "scope": "source.kickass",
       "path": ".",
-      "file-types": [
-        "s",
-        "asm",
-        "assembly"
-      ],
-      "highlights": "queries/asm/highlights.scm",
-      "injections": "queries/asm/injections.scm"
+      "file-types": ["asm", "inc"],
+      "highlights": "queries/highlights.scm"
     }
   ],
   "metadata": {
     "version": "0.1.0",
     "license": "MIT",
-    "description": "assembly grammar for tree-sitter",
-    "authors": [
-      {
-        "name": "RubixDev"
-      }
-    ],
-    "links": {
-      "repository": "https://github.com/RubixDev/tree-sitter-asm"
-    }
-  },
-  "bindings": {
-    "c": true,
-    "go": true,
-    "node": true,
-    "python": true,
-    "rust": true,
-    "swift": true
+    "description": "KickAssembler (6502/6510) grammar for tree-sitter, forked from RubixDev/tree-sitter-asm",
+    "authors": [{ "name": "RubixDev" }, { "name": "froogle" }],
+    "links": { "repository": "https://github.com/froogle/tree-sitter-kickass" }
   }
 }
